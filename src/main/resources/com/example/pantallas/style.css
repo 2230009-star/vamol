@@ -1,0 +1,212 @@
+/* ==================== ROOT - COLORES PRINCIPALES ==================== */
+.root {
+    -fx-accent: #CC667D;              /* Color 2 - Rosa medio */
+    -fx-focus-color: #CC667D;
+    -fx-background-color: #D1C6C3;    /* Color 4 - Gris rosado claro */
+}
+
+/* ==================== BARRA LATERAL (SIDEBAR) ==================== */
+.sidebar {
+    -fx-background-color: #A55C5C;    /* Color 1 - Rojo rosado oscuro */
+    -fx-padding: 20;
+    -fx-spacing: 10;
+}
+
+/* ==================== BOTONES DEL MENÚ LATERAL ==================== */
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #D1C6C3;           /* Color 4 - Gris rosado claro */
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 0 12 30;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-font-weight: normal;
+}
+
+.menu-button:hover {
+    -fx-background-color: #CC667D;    /* Color 2 - Rosa medio */
+    -fx-text-fill: white;
+}
+
+.menu-button-active {
+    -fx-background-color: #CC667D;    /* Color 2 - Rosa medio */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: #D1C6C3;        /* Color 4 - Gris rosado claro */
+    -fx-border-width: 0 0 0 5;
+}
+
+/* ==================== BOTONES DE NAVEGACIÓN (alternativos) ==================== */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #D1C6C3;           /* Color 4 - Gris rosado claro */
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-alignment: center-left;
+    -fx-padding: 10 20;
+}
+
+.nav-button:hover {
+    -fx-text-fill: white;
+    -fx-background-color: #CC667D;    /* Color 2 - Rosa medio */
+}
+
+.nav-button-active {
+    -fx-background-color: #CC667D;    /* Color 2 - Rosa medio */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: #D1C6C3;        /* Color 4 - Gris rosado claro */
+    -fx-border-width: 0 0 0 5;
+}
+
+/* ==================== CONTENIDO PRINCIPAL ==================== */
+.main-content {
+    -fx-background-color: #D1C6C3;    /* Color 4 - Gris rosado claro */
+}
+
+/* ==================== TEXTOS Y TÍTULOS ==================== */
+.logo-text {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #CC667D;           /* Color 2 - Rosa medio */
+    -fx-padding: 0 0 5 0;
+}
+
+.header-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #A55C5C;           /* Color 1 - Rojo rosado oscuro */
+    -fx-padding: 25 0 10 30;
+}
+
+.form-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C99A95;           /* Color 3 - Rosa claro */
+    -fx-text-transform: uppercase;
+}
+
+/* ==================== BOTONES DE ACCIÓN ==================== */
+.save-button {
+    -fx-background-color: #A55C5C;    /* Color 1 - Rojo rosado oscuro */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25;
+    -fx-cursor: hand;
+    -fx-padding: 10 25;
+}
+
+.save-button:hover {
+    -fx-background-color: #CC667D;    /* Color 2 - Rosa medio */
+}
+
+.discard-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #C99A95;        /* Color 3 - Rosa claro */
+    -fx-border-width: 2;
+    -fx-border-radius: 25;
+    -fx-text-fill: #C99A95;           /* Color 3 - Rosa claro */
+    -fx-cursor: hand;
+    -fx-padding: 10 25;
+}
+
+.discard-button:hover {
+    -fx-background-color: #FFF0F3;
+}
+
+/* ==================== CAMPOS DE TEXTO Y INPUTS ==================== */
+.custom-text-field, .custom-combo, .custom-date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #C99A95;        /* Color 3 - Rosa claro */
+    -fx-border-radius: 15;
+    -fx-background-radius: 15;
+    -fx-padding: 8 12;
+    -fx-pref-height: 40;
+}
+
+.custom-text-field:focused, .custom-combo:focused {
+    -fx-border-color: #CC667D;        /* Color 2 - Rosa medio */
+    -fx-border-width: 2;
+}
+
+/* ==================== TABLAS (TABLE VIEW) ==================== */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #C99A95;        /* Color 3 - Rosa claro */
+    -fx-border-radius: 12;
+    -fx-padding: 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: #A55C5C;    /* Color 1 - Rojo rosado oscuro */
+    -fx-border-color: transparent transparent #C99A95 transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #FFF9F9;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #FFE0E8;
+}
+
+/* ==================== TARJETAS INTERACTIVAS (CARDS) ==================== */
+.card {
+    -fx-background-color: white;
+    -fx-padding: 30;
+    -fx-alignment: CENTER;
+    -fx-pref-width: 180;
+    -fx-pref-height: 160;
+    -fx-background-radius: 20;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(165, 92, 92, 0.15), 10, 0, 0, 5);
+}
+
+.card:hover {
+    -fx-background-color: #FFF5F5;
+    -fx-effect: dropshadow(three-pass-box, rgba(165, 92, 92, 0.35), 15, 0, 0, 8);
+    -fx-translate-y: -5;
+}
+
+/* ==================== ETIQUETAS DE ESTADO ==================== */
+.status-label {
+    -fx-text-fill: #2ECC71;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+.total-amount {
+    -fx-text-fill: #A55C5C;           /* Color 1 - Rojo rosado oscuro */
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+/* ==================== BOTÓN VOLVER ==================== */
+.btnVolver {
+    -fx-background-color: transparent;
+    -fx-border-color: #CC667D;        /* Color 2 - Rosa medio */
+    -fx-border-width: 2;
+    -fx-border-radius: 20;
+    -fx-text-fill: #CC667D;           /* Color 2 - Rosa medio */
+    -fx-padding: 5 15;
+    -fx-cursor: hand;
+}
+
+.btnVolver:hover {
+    -fx-background-color: #FFF0F3;
+}
+
+/* ==================== SCROLLBARS ==================== */
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #CC667D;    /* Color 2 - Rosa medio */
+    -fx-background-radius: 10;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #C99A95;    /* Color 3 - Rosa claro */
+}

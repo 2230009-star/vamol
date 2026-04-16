@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<HBox prefHeight="800.0" prefWidth="1250.0" style="-fx-background-color: #D1C6C3;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.pantallas.MenuPrincipal.MenuPrincipalController">
+    <children>
+        <!-- SIDEBAR IZQUIERDO -->
+        <VBox prefWidth="280.0" style="-fx-background-color: #A55C5C;">
+            <children>
+                <VBox alignment="CENTER" spacing="15.0" style="-fx-padding: 40 20 30 20;">
+                    <children>
+                        <Label style="-fx-font-size: 60;" text="🍰" />
+                        <Label text="Menú" textFill="#D1C6C3">
+                            <font>
+                                <Font name="System Bold" size="24.0" />
+                            </font>
+                        </Label>
+                        <Label text="Repostería Rosato" textFill="#C99A95">
+                            <font>
+                                <Font size="14.0" />
+                            </font>
+                        </Label>
+                        <Separator opacity="0.3" prefWidth="200.0" />
+                    </children>
+                </VBox>
+
+                <VBox spacing="8.0" style="-fx-padding: 10 20;">
+                    <children>
+                        <Button maxWidth="Infinity" onAction="#abrirCompras" prefHeight="45.0" style="-fx-background-color: #CC667D; -fx-text-fill: white; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;" text="Compras">
+                            <font><Font name="System Bold" size="13.0" /></font>
+                        </Button>
+                        <Button maxWidth="Infinity" onAction="#abrirVentas" prefHeight="45.0" style="-fx-background-color: #CC667D; -fx-text-fill: white; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;" text="Ventas">
+                            <font><Font name="System Bold" size="13.0" /></font>
+                        </Button>
+                        <Button maxWidth="Infinity" onAction="#abrirInventario" prefHeight="45.0" style="-fx-background-color: #CC667D; -fx-text-fill: white; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;" text="Inventario">
+                            <font><Font name="System Bold" size="13.0" /></font>
+                        </Button>
+                        <Button maxWidth="Infinity" onAction="#abrirProduccion" prefHeight="45.0" style="-fx-background-color: #CC667D; -fx-text-fill: white; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;" text="Producción">
+                            <font><Font name="System Bold" size="13.0" /></font>
+                        </Button>
+                        <Button maxWidth="Infinity" onAction="#abrirDistribucion" prefHeight="45.0" style="-fx-background-color: #CC667D; -fx-text-fill: white; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;" text="Distribución">
+                            <font><Font name="System Bold" size="13.0" /></font>
+                        </Button>
+                        <Button maxWidth="Infinity" onAction="#abrirMantenimiento" prefHeight="45.0" style="-fx-background-color: #CC667D; -fx-text-fill: white; -fx-cursor: hand; -fx-alignment: CENTER_LEFT;" text="Mantenimiento">
+                            <font><Font name="System Bold" size="13.0" /></font>
+                        </Button>
+                    </children>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <VBox style="-fx-padding: 20;">
+                    <children>
+                        <Button maxWidth="Infinity" onAction="#salir" prefHeight="45.0" style="-fx-background-color: #9A9AA2; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;" text="SALIR" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <VBox spacing="40.0" style="-fx-padding: 60 80; -fx-background-color: #C99A95;" HBox.hgrow="ALWAYS">
+            <children>
+                <VBox spacing="10.0">
+                    <children>
+                        <Label text="Bienvenido a Rosato Repostería" textFill="#A55C5C">
+                            <font>
+                                <Font name="System Bold" size="36.0" />
+                            </font>
+                        </Label>
+                        <Label text="Seleccione un módulo para empezar a trabajar" textFill="#9A9AA2">
+                            <font>
+                                <Font size="18.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <TilePane alignment="CENTER" hgap="30.0" prefColumns="3" vgap="30.0">
+                    <children>
+                        <Button onAction="#abrirCompras" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #D1C6C3; -fx-text-fill: #A55C5C; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(165,92,92,0.2), 10, 0, 0, 5); -fx-cursor: hand;" text="COMPRAS" textAlignment="CENTER">
+                            <font><Font name="System Bold" size="18.0" /></font>
+                        </Button>
+                        <Button onAction="#abrirVentas" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #D1C6C3; -fx-text-fill: #A55C5C; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(165,92,92,0.2), 10, 0, 0, 5); -fx-cursor: hand;" text="VENTAS" textAlignment="CENTER">
+                            <font><Font name="System Bold" size="18.0" /></font>
+                        </Button>
+                        <Button onAction="#abrirInventario" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #D1C6C3; -fx-text-fill: #A55C5C; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(165,92,92,0.2), 10, 0, 0, 5); -fx-cursor: hand;" text="INVENTARIO" textAlignment="CENTER">
+                            <font><Font name="System Bold" size="18.0" /></font>
+                        </Button>
+                        <Button onAction="#abrirProduccion" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #D1C6C3; -fx-text-fill: #A55C5C; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(165,92,92,0.2), 10, 0, 0, 5); -fx-cursor: hand;" text="PRODUCCIÓN" textAlignment="CENTER">
+                            <font><Font name="System Bold" size="18.0" /></font>
+                        </Button>
+                        <Button onAction="#abrirDistribucion" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #D1C6C3; -fx-text-fill: #A55C5C; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(165,92,92,0.2), 10, 0, 0, 5); -fx-cursor: hand;" text="DISTRIBUCIÓN" textAlignment="CENTER">
+                            <font><Font name="System Bold" size="18.0" /></font>
+                        </Button>
+                        <Button onAction="#abrirMantenimiento" prefHeight="180.0" prefWidth="220.0" style="-fx-background-color: #D1C6C3; -fx-text-fill: #A55C5C; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(165,92,92,0.2), 10, 0, 0, 5); -fx-cursor: hand;" text="MANTENIMIENTO" textAlignment="CENTER">
+                            <font><Font name="System Bold" size="18.0" /></font>
+                        </Button>
+                    </children>
+                </TilePane>
+            </children>
+        </VBox>
+    </children>
+</HBox>

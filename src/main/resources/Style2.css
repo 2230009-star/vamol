@@ -1,0 +1,77 @@
+/* ==================== ROOT - COLORES PRINCIPALES ==================== */
+.root {
+    -fx-accent: #CC667D;              /* Color 2 - Rosa medio */
+    -fx-focus-color: #CC667D;
+}
+
+/* ==================== BARRA LATERAL ==================== */
+.sidebar {
+    -fx-background-color: #A55C5C;    /* Color 1 - Rojo rosado oscuro */
+}
+
+/* ==================== BOTONES DEL MENÚ LATERAL ==================== */
+.menu-button {
+    -fx-background-color: #CC667D;    /* Color 2 - Rosa medio */
+    -fx-text-fill: #D1C6C3;           /* Color 4 - Gris rosado claro */
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+
+.menu-button:hover {
+    -fx-background-color: #C99A95;    /* Color 3 - Rosa claro */
+    -fx-text-fill: white;
+}
+
+/* ==================== BOTÓN SALIR ==================== */
+.exit-button {
+    -fx-background-color: #9A9AA2;    /* Color 5 - Gris suave */
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.exit-button:hover {
+    -fx-background-color: #C99A95;    /* Color 3 - Rosa claro */
+}
+
+/* ==================== TARJETAS DEL TILEPANE ==================== */
+.card-button {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(165, 92, 92, 0.15), 10, 0, 0, 5);
+    -fx-cursor: hand;
+    -fx-text-fill: #A55C5C;           /* Color 1 - Rojo rosado oscuro */
+    -fx-font-weight: bold;
+}
+
+.card-button:hover {
+    -fx-background-color: #D1C6C3;    /* Color 4 - Gris rosado claro */
+    -fx-effect: dropshadow(three-pass-box, rgba(165, 92, 92, 0.35), 15, 0, 0, 8);
+    -fx-translate-y: -5;
+}
+
+/* ==================== TEXTOS PRINCIPALES ==================== */
+.welcome-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: #A55C5C;           /* Color 1 - Rojo rosado oscuro */
+}
+
+.welcome-subtitle {
+    -fx-text-fill: #C99A95;           /* Color 3 - Rosa claro */
+}
+
+/* ==================== SEPARADOR ==================== */
+.custom-separator {
+    -fx-opacity: 0.3;
+}
+
+/* ==================== SCROLLBAR PERSONALIZADO ==================== */
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #CC667D;    /* Color 2 - Rosa medio */
+    -fx-background-radius: 10;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #C99A95;    /* Color 3 - Rosa claro */
+}

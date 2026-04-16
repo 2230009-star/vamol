@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<HBox prefHeight="700.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.pantallas.ProcesoDeDistribucion.DistribucionController">
+    <children>
+        <VBox prefWidth="240.0" styleClass="sidebar">
+            <children>
+                <Label style="-fx-padding: 20;" styleClass="logo-text" text="Reposteria Rosato" />
+                <Button fx:id="btnNavEntregas" onAction="#mostrarEntregas" prefWidth="240" styleClass="nav-button-active" text="1. Entregas" />
+                <Button fx:id="btnNavEmpleados" onAction="#mostrarEmpleados" prefWidth="240" styleClass="nav-button" text="2. Empleados" />
+                <Button fx:id="btnNavAsignacion" onAction="#mostrarAsignacion" prefWidth="240" styleClass="nav-button" text="3. Asignar Empleados" />
+                <Separator style="-fx-padding: 10;" />
+                <Button onAction="#irAMenuPrincipal" prefWidth="240" styleClass="nav-button" text="← Menú Principal" />
+            </children>
+        </VBox>
+
+        <StackPane fx:id="contentArea" HBox.hgrow="ALWAYS">
+            <children>
+                <!-- PANEL ENTREGAS -->
+                <VBox fx:id="paneEntregas" styleClass="main-content">
+                    <children>
+                        <Label styleClass="header-title" text="Gestión de Entregas" />
+                        <GridPane hgap="20.0" style="-fx-padding: 30;" vgap="15.0">
+                            <children>
+                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label styleClass="form-label" text="ID PEDIDO" />
+                                        <TextField fx:id="txtPedidoId" prefHeight="40.0" prefWidth="200.0" promptText="Número de pedido..." />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label styleClass="form-label" text="TIPO ENTREGA" />
+                                        <ComboBox fx:id="cbTipoEntrega" prefHeight="40.0" prefWidth="200.0" promptText="Tipo de entrega..." />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5.0" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label styleClass="form-label" text="FECHA ENTREGA" />
+                                        <DatePicker fx:id="dpFechaEntrega" prefHeight="40.0" prefWidth="200.0" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label styleClass="form-label" text="DIRECCIÓN" />
+                                        <TextField fx:id="txtDireccion" prefHeight="40.0" prefWidth="350.0" promptText="Dirección de entrega..." />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label styleClass="form-label" text="COSTO DOMICILIO (RD$)" />
+                                        <TextField fx:id="txtCosto" prefHeight="40.0" prefWidth="150.0" promptText="0.00" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.columnSpan="3" GridPane.rowIndex="2">
+                                    <children>
+                                        <Label styleClass="form-label" text="OBSERVACIONES" />
+                                        <TextArea fx:id="txtObservaciones" prefHeight="80.0" promptText="Notas adicionales..." />
+                                    </children>
+                                </VBox>
+                                <HBox spacing="10" GridPane.columnIndex="0" GridPane.columnSpan="3" GridPane.rowIndex="3">
+                                    <children>
+                                        <Button onAction="#registrarEntrega" style="-fx-background-color: #27ae60; -fx-text-fill: white;" text="GUARDAR" />
+                                        <Button onAction="#actualizarEntrega" style="-fx-background-color: #2980b9; -fx-text-fill: white;" text="ACTUALIZAR" />
+                                        <Button onAction="#borrarEntrega" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="BORRAR" />
+                                        <Button onAction="#limpiarEntrega" style="-fx-background-color: #95a5a6; -fx-text-fill: white;" text="LIMPIAR" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </GridPane>
+                        <TableView fx:id="tablaEntregas" VBox.vgrow="ALWAYS" style="-fx-margin: 0 30;">
+                            <columns>
+                                <TableColumn fx:id="colIdEntrega" prefWidth="80" text="ID" />
+                                <TableColumn fx:id="colPedidoEntrega" prefWidth="100" text="Pedido" />
+                                <TableColumn fx:id="colTipoEntrega" prefWidth="150" text="Tipo Entrega" />
+                                <TableColumn fx:id="colFechaEntrega" prefWidth="120" text="Fecha" />
+                                <TableColumn fx:id="colDireccion" prefWidth="250" text="Dirección" />
+                                <TableColumn fx:id="colCosto" prefWidth="100" text="Costo" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+
+                <!-- PANEL EMPLEADOS -->
+                <VBox fx:id="paneEmpleados" managed="false" visible="false" styleClass="main-content">
+                    <children>
+                        <Label styleClass="header-title" text="Gestión de Empleados" />
+                        <GridPane hgap="15" vgap="10" style="-fx-padding: 30;" VBox.vgrow="NEVER">
+                            <children>
+                                <Label text="Nombre:" textFill="#A55C5C" GridPane.rowIndex="0"/>
+                                <TextField fx:id="txtNombreCompleto" GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-padding: 8;" />
+
+                                <Label text="Cédula:" textFill="#A55C5C" GridPane.rowIndex="1"/>
+                                <TextField fx:id="txtCedula" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-padding: 8;" />
+
+                                <Label text="Teléfono:" textFill="#A55C5C" GridPane.rowIndex="2"/>
+                                <TextField fx:id="txtTelefono" GridPane.columnIndex="1" GridPane.rowIndex="2" style="-fx-padding: 8;" />
+
+                                <Label text="Experiencia:" textFill="#A55C5C" GridPane.rowIndex="3"/>
+                                <TextField fx:id="txtExperiencia" GridPane.columnIndex="1" GridPane.rowIndex="3" style="-fx-padding: 8;" />
+
+                                <Label text="Disponibilidad:" textFill="#A55C5C" GridPane.rowIndex="4"/>
+                                <TextField fx:id="txtDisponibilidad" GridPane.columnIndex="1" GridPane.rowIndex="4" style="-fx-padding: 8;" />
+
+                                <Label text="Salario (RD$):" textFill="#A55C5C" GridPane.rowIndex="5"/>
+                                <TextField fx:id="txtSalario" GridPane.columnIndex="1" GridPane.rowIndex="5" style="-fx-padding: 8;" />
+
+                                <Label text="Área Trabajo:" textFill="#A55C5C" GridPane.rowIndex="6"/>
+                                <TextField fx:id="txtAreaTrabajo" GridPane.columnIndex="1" GridPane.rowIndex="6" style="-fx-padding: 8;" />
+
+                                <Label text="Estado:" textFill="#A55C5C" GridPane.rowIndex="7"/>
+                                <ComboBox fx:id="cbEstadoEmpleado" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+                                <Label text="Fecha Contratación:" textFill="#A55C5C" GridPane.rowIndex="8"/>
+                                <DatePicker fx:id="dpFechaContratacion" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+
+                                <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="9">
+                                    <Button onAction="#registrarEmpleado" style="-fx-background-color: #27ae60; -fx-text-fill: white;" text="GUARDAR" />
+                                    <Button onAction="#actualizarEmpleado" style="-fx-background-color: #2980b9; -fx-text-fill: white;" text="ACTUALIZAR" />
+                                    <Button onAction="#borrarEmpleado" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="BORRAR" />
+                                    <Button onAction="#limpiarEmpleado" style="-fx-background-color: #95a5a6; -fx-text-fill: white;" text="LIMPIAR" />
+                                </HBox>
+                            </children>
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="120" />
+                                <ColumnConstraints prefWidth="250" />
+                            </columnConstraints>
+                        </GridPane>
+                        <TableView fx:id="tablaEmpleados" VBox.vgrow="ALWAYS" style="-fx-margin: 0 30;">
+                            <columns>
+                                <TableColumn fx:id="colIdEmpleado" prefWidth="60" text="ID" />
+                                <TableColumn fx:id="colNombreCompleto" prefWidth="180" text="Nombre" />
+                                <TableColumn fx:id="colCedula" prefWidth="120" text="Cédula" />
+                                <TableColumn fx:id="colTelefono" prefWidth="100" text="Teléfono" />
+                                <TableColumn fx:id="colExperiencia" prefWidth="120" text="Experiencia" />
+                                <TableColumn fx:id="colDisponibilidad" prefWidth="100" text="Disponibilidad" />
+                                <TableColumn fx:id="colFechaContratacion" prefWidth="100" text="F. Contratación" />
+                                <TableColumn fx:id="colEstadoEmpleado" prefWidth="80" text="Estado" />
+                                <TableColumn fx:id="colSalario" prefWidth="100" text="Salario" />
+                                <TableColumn fx:id="colAreaTrabajo" prefWidth="120" text="Área" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+
+                <!-- PANEL ASIGNACIÓN (Empleado_entrega) -->
+                <VBox fx:id="paneAsignacion" managed="false" visible="false" styleClass="main-content">
+                    <children>
+                        <Label styleClass="header-title" text="Asignar Empleados a Entregas" />
+                        <GridPane hgap="20" vgap="15" style="-fx-padding: 30;">
+                            <children>
+                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label styleClass="form-label" text="ENTREGA" />
+                                        <ComboBox fx:id="cbEntregaAsignar" prefHeight="40.0" prefWidth="350.0" promptText="Seleccionar entrega..." />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label styleClass="form-label" text="EMPLEADO" />
+                                        <ComboBox fx:id="cbEmpleadoAsignar" prefHeight="40.0" prefWidth="350.0" promptText="Seleccionar empleado..." />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label styleClass="form-label" text="ENTREGADO POR" />
+                                        <TextField fx:id="txtEntregadoPor" prefHeight="40.0" prefWidth="250.0" promptText="Nombre de quien entregó..." />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label styleClass="form-label" text="DISTANCIA RECORRIDA (KM)" />
+                                        <TextField fx:id="txtDistanciaRecorrida" prefHeight="40.0" prefWidth="200.0" promptText="0.0" />
+                                    </children>
+                                </VBox>
+                                <HBox spacing="10" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2">
+                                    <children>
+                                        <Button onAction="#asignarEmpleadoEntrega" style="-fx-background-color: #27ae60; -fx-text-fill: white;" text="ASIGNAR" />
+                                        <Button onAction="#finalizarAsignacion" style="-fx-background-color: #2980b9; -fx-text-fill: white;" text="FINALIZAR ENTREGA" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </GridPane>
+                        <TableView fx:id="tablaAsignaciones" VBox.vgrow="ALWAYS" style="-fx-margin: 0 30;">
+                            <columns>
+                                <TableColumn fx:id="colEntregaId" prefWidth="80" text="Entrega ID" />
+                                <TableColumn fx:id="colEmpleadoNombre" prefWidth="200" text="Empleado" />
+                                <TableColumn fx:id="colEntregadoPor" prefWidth="150" text="Entregado Por" />
+                                <TableColumn fx:id="colDistancia" prefWidth="100" text="Distancia (KM)" />
+                                <TableColumn fx:id="colHoraInicio" prefWidth="100" text="Hora Inicio" />
+                                <TableColumn fx:id="colHoraFin" prefWidth="100" text="Hora Fin" />
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
+    </children>
+    <stylesheets>
+        <URL value="@../style.css" />
+    </stylesheets>
+</HBox>

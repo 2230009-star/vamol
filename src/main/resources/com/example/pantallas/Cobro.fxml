@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox prefHeight="700.0" prefWidth="1200.0" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.pantallas.VentaController">
+    <children>
+        <!-- SIDEBAR IZQUIERDO -->
+        <VBox prefWidth="240.0" styleClass="sidebar">
+            <children>
+                <Label style="-fx-padding: 20; -fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: white;" text="🍰 Rosato Repostería" />
+                <Button fx:id="btnNavVentas" onAction="#mostrarVentas" prefWidth="240" styleClass="nav-button-active" text="1. Panel de Ventas" />
+                <Button fx:id="btnNavEnvios" onAction="#mostrarEnvios" prefWidth="240" styleClass="nav-button" text="2. Control de Envíos" />
+                <Separator style="-fx-padding: 10;" />
+                <Button onAction="#volverAlMenu" prefWidth="240" styleClass="nav-button" text="← Volver al Menú" />
+            </children>
+        </VBox>
+
+        <StackPane HBox.hgrow="ALWAYS" style="-fx-background-color: #D1C6C3;">
+            <children>
+
+                <!-- PANEL VENTAS -->
+                <VBox fx:id="viewVentas" spacing="20.0" style="-fx-padding: 30; -fx-background-color: #D1C6C3;">
+                    <children>
+                        <Label styleClass="header-title" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #A55C5C;" text="Registro de Facturación" />
+
+                        <GridPane hgap="20.0" vgap="15.0" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(165,92,92,0.1), 10, 0, 0, 5);">
+                            <children>
+                                <Label text="CLIENTE" style="-fx-font-weight: bold;" textFill="#A55C5C" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                <ComboBox fx:id="cbCliente" prefWidth="350.0" promptText="Seleccionar cliente..." GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-border-color: #C99A95; -fx-border-radius: 5;" />
+
+                                <Label text="PRODUCTO" GridPane.rowIndex="1" style="-fx-font-weight: bold;" textFill="#A55C5C" GridPane.columnIndex="0" />
+                                <HBox spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <children>
+                                        <ComboBox fx:id="cbProducto" prefWidth="200.0" promptText="Producto..." style="-fx-border-color: #C99A95; -fx-border-radius: 5;" />
+                                        <TextField fx:id="txtLibras" onKeyReleased="#calcularItem" prefWidth="100.0" promptText="Libras" style="-fx-border-color: #C99A95; -fx-border-radius: 5; -fx-padding: 8;" />
+                                        <TextField fx:id="txtPrecioUnitario" onKeyReleased="#calcularItem" prefWidth="110.0" promptText="Precio" style="-fx-border-color: #C99A95; -fx-border-radius: 5; -fx-padding: 8;" />
+                                        <TextField fx:id="txtImporteTotal" editable="false" prefWidth="120.0" style="-fx-background-color: #F5E0E5; -fx-border-radius: 5; -fx-padding: 8;" text="0.00" />
+                                    </children>
+                                </HBox>
+
+                                <HBox spacing="15" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                    <children>
+                                        <Button onAction="#añadirItem" prefWidth="120" style="-fx-background-color: #A55C5C; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 20;" text="AÑADIR" />
+                                        <Button onAction="#borrarItem" prefWidth="120" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 20;" text="BORRAR" />
+                                        <Button onAction="#limpiarCampos" prefWidth="120" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 20;" text="LIMPIAR" />
+                                    </children>
+                                </HBox>
+                            </children>
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="100" />
+                                <ColumnConstraints prefWidth="500" />
+                            </columnConstraints>
+                        </GridPane>
+
+                        <TableView fx:id="tablaVentas" VBox.vgrow="ALWAYS" style="-fx-background-radius: 10;">
+                            <columns>
+                                <TableColumn fx:id="colDesc" prefWidth="280" text="Producto" />
+                                <TableColumn fx:id="colLbs" prefWidth="100" text="Libras" />
+                                <TableColumn fx:id="colPre" prefWidth="120" text="Precio Unit." />
+                                <TableColumn fx:id="colSub" prefWidth="120" text="Subtotal" />
+                            </columns>
+                        </TableView>
+
+                        <HBox alignment="CENTER_RIGHT" spacing="25.0">
+                            <Label fx:id="lblTotal" text="RD$ 0.00" textFill="#A55C5C" style="-fx-font-size: 36; -fx-font-weight: bold;" />
+                            <Button onAction="#irACobro" prefHeight="65.0" prefWidth="260.0" style="-fx-background-color: #CC667D; -fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold; -fx-background-radius: 30;" text="PROCESAR PAGO" />
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- PANEL ENVÍOS -->
+                <VBox fx:id="viewEnvios" managed="false" visible="false" spacing="20.0" style="-fx-padding: 30; -fx-background-color: #D1C6C3;">
+                    <children>
+                        <Label styleClass="header-title" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #A55C5C;" text="Logística y Control de Entregas" />
+                        <TableView fx:id="tablaEnvios" VBox.vgrow="ALWAYS" style="-fx-background-radius: 10;">
+                            <columns>
+                                <TableColumn fx:id="colIdEnvio" prefWidth="80" text="ID" />
+                                <TableColumn fx:id="colClienteEnvio" prefWidth="250" text="Cliente" />
+                                <TableColumn fx:id="colEstadoEnvio" prefWidth="150" text="Estado" />
+                                <TableColumn fx:id="colMontoEnvio" prefWidth="150" text="Monto" />
+                            </columns>
+                        </TableView>
+                        <HBox alignment="CENTER_RIGHT" spacing="15.0" style="-fx-background-color: #C99A95; -fx-padding: 15; -fx-background-radius: 10;">
+                            <children>
+                                <Label text="Cambiar Estado:" style="-fx-font-weight: bold;" textFill="white" />
+                                <ComboBox fx:id="cbCambiarEstado" prefWidth="180.0" promptText="Seleccionar..." style="-fx-background-color: white; -fx-border-radius: 5;" />
+                                <Button onAction="#actualizarEstadoEnvio" style="-fx-background-color: #A55C5C; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 20;" text="CAMBIAR ESTADO" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- PANEL COBRO (MODAL) -->
+                <VBox fx:id="viewCobro" alignment="CENTER" managed="false" visible="false" style="-fx-background-color: rgba(165,92,92,0.85);">
+                    <VBox maxWidth="450.0" spacing="20.0" style="-fx-background-color: white; -fx-padding: 35; -fx-background-radius: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 15, 0, 0, 8);">
+                        <children>
+                            <Label styleClass="header-title" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #A55C5C;" text="Finalizar Operación" />
+
+                            <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #f8f9fa; -fx-padding: 10; -fx-background-radius: 10; -fx-border-color: #e9ecef; -fx-border-radius: 10;">
+                                <children>
+                                    <Label styleClass="form-label" text="TOTAL:" style="-fx-font-weight: bold;" />
+                                    <Label fx:id="lblMontoCobro" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #27ae60;" text="RD$ 0.00" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                </children>
+                            </HBox>
+
+                            <Separator prefWidth="200.0" />
+
+                            <VBox spacing="10.0">
+                                <Label styleClass="form-label" text="MÉTODO DE PAGO" />
+                                <ComboBox fx:id="comboMetodoPago" prefHeight="45.0" promptText="Seleccione método..." styleClass="custom-combo" />
+                            </VBox>
+
+                            <VBox spacing="10.0">
+                                <Label styleClass="form-label" text="MONTO RECIBIDO" />
+                                <TextField fx:id="txtEfectivoRecibido" onKeyReleased="#calcularDevuelta" prefHeight="45.0" promptText="0.00" styleClass="custom-text-field" />
+                                <Label fx:id="lblDevuelta" text="Devuelta: RD$ 0.00" textFill="#CC667D" style="-fx-font-size: 14; -fx-font-weight: bold;" />
+                            </VBox>
+
+                            <VBox alignment="CENTER" spacing="10.0">
+                                <children>
+                                    <Button onAction="#finalizarPago" maxWidth="Infinity" prefHeight="55.0" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 25;" text="CONFIRMAR Y GENERAR RECIBO" />
+                                    <Button onAction="#mostrarVentas" style="-fx-background-color: transparent; -fx-border-color: #C99A95; -fx-border-radius: 25; -fx-text-fill: #A55C5C; -fx-padding: 10;" text="Cancelar y Volver" />
+                                </children>
+                                <padding>
+                                    <Insets top="10.0" />
+                                </padding>
+                            </VBox>
+                        </children>
+                    </VBox>
+                </VBox>
+
+            </children>
+        </StackPane>
+    </children>
+    <stylesheets>
+        <URL value="@style.css" />
+    </stylesheets>
+</HBox>

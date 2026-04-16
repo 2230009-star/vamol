@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<HBox prefHeight="750.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.pantallas.ProcesoDeMantenimiento.MantenimientoController">
+    <children>
+        <!-- SIDEBAR IZQUIERDO -->
+        <VBox prefWidth="260.0" spacing="15" style="-fx-background-color: #A55C5C; -fx-padding: 20;">
+            <children>
+                <Label style="-fx-text-fill: #D1C6C3; -fx-font-size: 18; -fx-font-weight: bold;" text="SISTEMA DE MANTENIMIENTO" />
+                <Separator opacity="0.3" />
+
+                <Button maxWidth="Infinity" onAction="#irAEquipos" style="-fx-background-color: #CC667D; -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 8;" text="1. Gestión de Equipos" />
+                <Button maxWidth="Infinity" onAction="#irAPlanificacion" style="-fx-background-color: transparent; -fx-text-fill: #D1C6C3; -fx-cursor: hand; -fx-background-radius: 8;" text="2. Programar Tarea" />
+                <Button maxWidth="Infinity" onAction="#irAHistorial" style="-fx-background-color: transparent; -fx-text-fill: #D1C6C3; -fx-cursor: hand; -fx-background-radius: 8;" text="3. Historial / Pendientes" />
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Separator opacity="0.3" />
+                <Button maxWidth="Infinity" onAction="#volverMenu" style="-fx-background-color: #9A9AA2; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-background-radius: 8;" text="VOLVER AL MENÚ" />
+            </children>
+        </VBox>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <StackPane HBox.hgrow="ALWAYS" style="-fx-background-color: #D1C6C3;">
+            <children>
+
+                <!-- PANEL GESTIÓN DE EQUIPOS -->
+                <VBox fx:id="paneEquipos" spacing="15" style="-fx-padding: 25;">
+                    <Label style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #A55C5C;" text="Inventario de Maquinaria" />
+
+                    <GridPane hgap="15" vgap="10" style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(165,92,92,0.1), 10, 0, 0, 5);">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120" />
+                            <ColumnConstraints minWidth="250" />
+                            <ColumnConstraints minWidth="120" />
+                            <ColumnConstraints minWidth="250" />
+                        </columnConstraints>
+                        <children>
+                            <Label text="Nombre Equipo:" textFill="#A55C5C" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                            <TextField fx:id="txtNombreEquipo" promptText="Ej: Pasteurizadora" GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-border-color: #C99A95; -fx-border-radius: 8; -fx-padding: 8;" />
+
+                            <Label text="Utilidad:" textFill="#A55C5C" GridPane.rowIndex="0" GridPane.columnIndex="2" />
+                            <TextField fx:id="txtUtilidad" promptText="Ej: Pasteurizar leche" GridPane.columnIndex="3" GridPane.rowIndex="0" style="-fx-border-color: #C99A95; -fx-border-radius: 8; -fx-padding: 8;" />
+
+                            <Label text="Marca:" textFill="#A55C5C" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                            <TextField fx:id="txtMarca" promptText="Ej: Thermoking" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-border-color: #C99A95; -fx-border-radius: 8; -fx-padding: 8;" />
+
+                            <Label text="Modelo/Serie:" textFill="#A55C5C" GridPane.rowIndex="1" GridPane.columnIndex="2" />
+                            <TextField fx:id="txtModelo" promptText="Ej: PV-2024" GridPane.columnIndex="3" GridPane.rowIndex="1" style="-fx-border-color: #C99A95; -fx-border-radius: 8; -fx-padding: 8;" />
+
+                            <Label text="Fecha Compra:" textFill="#A55C5C" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                            <DatePicker fx:id="dpFechaCompra" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="2" style="-fx-border-color: #C99A95; -fx-border-radius: 8;" />
+
+                            <Label text="Estado Actual:" textFill="#A55C5C" GridPane.rowIndex="2" GridPane.columnIndex="2" />
+                            <ComboBox fx:id="cbEstadoEquipo" prefWidth="250" promptText="Seleccionar estado" GridPane.columnIndex="3" GridPane.rowIndex="2" style="-fx-border-color: #C99A95; -fx-border-radius: 8;" />
+
+                            <Label text="Ubicación:" textFill="#A55C5C" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                            <TextField fx:id="txtUbicacion" promptText="Ej: Planta Principal" GridPane.columnIndex="1" GridPane.rowIndex="3" style="-fx-border-color: #C99A95; -fx-border-radius: 8; -fx-padding: 8;" />
+                        </children>
+                    </GridPane>
+
+                    <HBox spacing="10" style="-fx-padding: 10 0;">
+                        <Button onAction="#guardarEquipo" prefWidth="110" style="-fx-background-color: #A55C5C; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 20;" text="Guardar" />
+                        <Button onAction="#actualizarEquipo" prefWidth="110" style="-fx-background-color: #CC667D; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 20;" text="Actualizar" />
+                        <Button onAction="#borrarEquipo" prefWidth="110" style="-fx-background-color: #9A9AA2; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 20;" text="Borrar" />
+                        <Button onAction="#limpiarCamposMaquina" prefWidth="110" style="-fx-background-color: #C99A95; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 20;" text="Limpiar" />
+                    </HBox>
+
+                    <TableView fx:id="tablaMaquinaria" VBox.vgrow="ALWAYS" style="-fx-background-radius: 10;">
+                        <columns>
+                            <TableColumn fx:id="colId" prefWidth="60" text="ID" />
+                            <TableColumn fx:id="colNombre" prefWidth="180" text="Nombre" />
+                            <TableColumn fx:id="colUtilidad" prefWidth="180" text="Utilidad" />
+                            <TableColumn fx:id="colMarca" prefWidth="120" text="Marca" />
+                            <TableColumn fx:id="colModelo" prefWidth="120" text="Modelo" />
+                            <TableColumn fx:id="colFechaCompra" prefWidth="100" text="Fecha Compra" />
+                            <TableColumn fx:id="colEstado" prefWidth="120" text="Estado" />
+                            <TableColumn fx:id="colUbicacion" prefWidth="140" text="Ubicación" />
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <!-- PANEL PROGRAMAR TAREA -->
+                <VBox fx:id="panePlanificacion" managed="false" visible="false" spacing="20" style="-fx-padding: 30;">
+                    <Label style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #A55C5C;" text="Programar Nuevo Mantenimiento" />
+
+                    <VBox maxWidth="550" spacing="15" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(165,92,92,0.1), 10, 0, 0, 5);">
+                        <Label text="Seleccione el Equipo:" textFill="#A55C5C" />
+                        <ComboBox fx:id="cbEquipos" prefWidth="450" style="-fx-border-color: #C99A95; -fx-border-radius: 8;" />
+
+                        <Label text="Fecha Programada:" textFill="#A55C5C" />
+                        <DatePicker fx:id="dpFechaManto" prefWidth="200" style="-fx-border-color: #C99A95; -fx-border-radius: 8;" />
+
+                        <Label text="Próximo Mantenimiento:" textFill="#A55C5C" />
+                        <DatePicker fx:id="dpProximoManto" prefWidth="200" style="-fx-border-color: #C99A95; -fx-border-radius: 8;" />
+
+                        <Label text="Tipo de Intervención:" textFill="#A55C5C" />
+                        <HBox spacing="30">
+                            <RadioButton fx:id="rbPreventivo" text="Preventivo" textFill="#A55C5C" />
+                            <RadioButton fx:id="rbCorrectivo" text="Correctivo" textFill="#A55C5C" />
+                        </HBox>
+
+                        <Label text="Descripción:" textFill="#A55C5C" />
+                        <TextField fx:id="txtDescripcion" promptText="Detalle del mantenimiento..." style="-fx-border-color: #C99A95; -fx-border-radius: 8; -fx-padding: 8;" />
+
+                        <Label text="Precio Total (RD$):" textFill="#A55C5C" />
+                        <TextField fx:id="txtPrecioTotal" promptText="0.00" style="-fx-border-color: #C99A95; -fx-border-radius: 8; -fx-padding: 8;" />
+
+                        <Label text="Cambio Realizado:" textFill="#A55C5C" />
+                        <TextField fx:id="txtCambioRealizado" promptText="Ej: Cambio de filtro, limpieza..." style="-fx-border-color: #C99A95; -fx-border-radius: 8; -fx-padding: 8;" />
+
+                        <Label text="Estado del Mantenimiento:" textFill="#A55C5C" />
+                        <ComboBox fx:id="cbEstadoManto" prefWidth="250" promptText="Seleccionar estado" style="-fx-border-color: #C99A95; -fx-border-radius: 8;" />
+
+                        <Button onAction="#programarTarea" prefHeight="45" prefWidth="200" style="-fx-background-color: #CC667D; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 25;" text="AGENDAR TAREA" />
+                        <Button onAction="#actualizarMantenimiento" prefHeight="45" prefWidth="200" style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 25;" text="ACTUALIZAR" />
+                        <Button onAction="#borrarMantenimiento" prefHeight="45" prefWidth="200" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 25;" text="BORRAR" />
+                        <Button onAction="#limpiarCamposMantenimiento" prefHeight="45" prefWidth="200" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 25;" text="LIMPIAR" />
+                    </VBox>
+                </VBox>
+
+                <!-- PANEL HISTORIAL -->
+                <VBox fx:id="paneHistorial" managed="false" visible="false" spacing="15" style="-fx-padding: 25;">
+                    <Label style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #A55C5C;" text="Historial de Mantenimientos" />
+
+                    <SplitPane dividerPositions="0.55" VBox.vgrow="ALWAYS">
+                        <items>
+                            <TableView fx:id="tablaHistorial" style="-fx-background-radius: 10;">
+                                <columns>
+                                    <TableColumn fx:id="colIdManto" prefWidth="60" text="ID" />
+                                    <TableColumn fx:id="colFechaManto" prefWidth="110" text="Fecha" />
+                                    <TableColumn fx:id="colTipoManto" prefWidth="100" text="Tipo" />
+                                    <TableColumn fx:id="colDescripcion" prefWidth="200" text="Descripción" />
+                                    <TableColumn fx:id="colProximoManto" prefWidth="110" text="Próximo Manto" />
+                                    <TableColumn fx:id="colPrecioTotal" prefWidth="100" text="Precio Total" />
+                                </columns>
+                            </TableView>
+
+                            <VBox spacing="10" style="-fx-padding: 10; -fx-background-color: #F5EFED; -fx-background-radius: 10;">
+                                <children>
+                                    <Label text="Detalle del Mantenimiento" textFill="#A55C5C" style="-fx-font-weight: bold;">
+                                        <font><Font size="14.0"/></font>
+                                    </Label>
+                                    <TableView fx:id="tablaDetalles" VBox.vgrow="ALWAYS" style="-fx-background-radius: 10;">
+                                        <columns>
+                                            <TableColumn fx:id="colFechaDetalle" prefWidth="100" text="Fecha" />
+                                            <TableColumn fx:id="colNombreMaquina" prefWidth="150" text="Máquina" />
+                                            <TableColumn fx:id="colCambioRealizado" prefWidth="200" text="Cambio Realizado" />
+                                            <TableColumn fx:id="colEstadoDetalle" prefWidth="100" text="Estado" />
+                                            <TableColumn fx:id="colEstadoMaquina" prefWidth="120" text="Estado Máquina" />
+                                        </columns>
+                                    </TableView>
+                                </children>
+                            </VBox>
+                        </items>
+                    </SplitPane>
+                </VBox>
+
+            </children>
+        </StackPane>
+    </children>
+</HBox>
